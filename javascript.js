@@ -6,6 +6,8 @@ function showError(){
 
 //funció per rebre les dades de la API del temps
 async function getWeather(city){
+    removeAll(contentDiv);
+    contentDiv.innerHTML = `<img id="loading" alt="" src="gif/loading.gif"/>`
     try{
 	const data =  await fetch(`https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${city}?unitGroup=metric&key=L9VLKRDQAUTV49B8E4PAB5CVQ&contentType=json`);
 	const dataFinal = await data.json();
